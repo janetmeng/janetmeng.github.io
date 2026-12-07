@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janet Meng</title>
+<meta name="description" content="Janet Meng. Computer Science and Statistics at Duke, class of 2027. Agents, systems, machine learning, multimodality, and robotics.">
+<meta name="theme-color" content="#EDEFEA">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Janet Meng">
+<meta property="og:description" content="Computer Science and Statistics at Duke, class of 2027. Agents, systems, machine learning, multimodality, and robotics.">
+<meta property="og:url" content="https://janetmeng.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://janetmeng.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D2622'/%3E%3Crect x='5' y='9' width='14' height='4' rx='1' fill='%232F5D8C'/%3E%3Crect x='5' y='15' width='22' height='4' rx='1' fill='%23B07E24'/%3E%3Crect x='5' y='21' width='9' height='4' rx='1' fill='%235C7F63'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Design tokens. Edit colors here, nowhere else.
+   ============================================================ */
+:root{
+  --paper:#EDEFEA;
+  --paper-2:#F7F8F5;
+  --ink:#1D2622;
+  --muted:#66716B;
+  --rule:#D3D8CE;
+  --signal:#2F5D8C;
+  --ochre:#A8761E;
+  --sage:#4F7257;
+  --tag-bg:#F7F8F5;
+  --measure:68ch;
+  --rail:15rem;
+  --gap:clamp(2rem,5vw,4.5rem);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#151917;
+    --paper-2:#1C211E;
+    --ink:#E3E7E0;
+    --muted:#95A099;
+    --rule:#2D352F;
+    --signal:#89B0D8;
+    --ochre:#D7AB55;
+    --sage:#8FB497;
+    --tag-bg:#1C211E;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,serif;
+  font-size:1.0625rem;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-bottom-color:var(--signal);color:var(--signal)}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4,.ui{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:-0.01em}
+em{font-style:italic}
+
+/* ============================================================
+   Shell + sticky rail
+   ============================================================ */
+.shell{max-width:80rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+@media (min-width:64rem){
+  .shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gap);align-items:start}
+}
+.rail{padding:2.5rem 0 1rem}
+@media (min-width:64rem){
+  .rail{position:sticky;top:0;height:100vh;padding:3.5rem 0 2rem;display:flex;flex-direction:column}
+}
+.wordmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.45rem;line-height:1.1;letter-spacing:-0.03em;margin:0}
+.rail .role{font-size:.95rem;color:var(--muted);margin:.5rem 0 0;line-height:1.45}
+.railnav{margin:2rem 0 0;padding:0;list-style:none;display:none}
+@media (min-width:64rem){.railnav{display:block}}
+.railnav a{
+  display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:.9rem;
+  padding:.28rem 0 .28rem .75rem;border:0;border-left:2px solid transparent;color:var(--muted);
+}
+.railnav a:hover{border-left-color:var(--signal);color:var(--ink)}
+.railfoot{margin-top:auto;padding-top:2rem;font-size:.9rem;color:var(--muted)}
+.railfoot a{display:block;padding:.15rem 0;border:0}
+.railfoot a:hover{color:var(--signal)}
+
+main{padding:1rem 0 6rem;min-width:0}
+@media (min-width:64rem){main{padding:3.5rem 0 8rem}}
+section{padding:3.25rem 0;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0;padding-top:0}
+.sec-h{font-size:1.05rem;margin:0 0 2rem;font-weight:700;letter-spacing:-0.02em}
+
+/* ============================================================
+   About
+   ============================================================ */
+.about p{max-width:var(--measure);margin:0 0 1rem}
+.about .opening{font-size:1.2rem;line-height:1.6}
+
+/* ============================================================
+   Shared entry pieces
+   ============================================================ */
+.entry{padding:1.9rem 0;border-top:1px solid var(--rule)}
+.entry:first-child{border-top:0;padding-top:0}
+.entry h3{margin:0 0 .2rem;font-size:1.16rem;line-height:1.35;font-weight:700}
+.entry h4{margin:0 0 .6rem;font-size:.95rem;font-weight:400;color:var(--muted)}
+.entry ul{margin:.6rem 0 0;padding-left:1.1rem;max-width:var(--measure)}
+.entry li{margin:0 0 .35rem}
+.entry p{margin:0 0 .6rem;max-width:var(--measure)}
+.result{font-variant-numeric:tabular-nums;font-weight:500}
+.venue{font-style:italic;color:var(--muted);margin:0 0 .7rem;max-width:var(--measure)}
+
+.stack{font-family:"Bricolage Grotesque",sans-serif;font-size:.8rem;color:var(--muted);margin:.85rem 0 0;line-height:1.9}
+.stack span{display:inline-block;padding:.08rem .5rem;border:1px solid var(--rule);border-radius:3px;background:var(--tag-bg);margin:0 .3rem .25rem 0}
+
+.links{font-family:"Bricolage Grotesque",sans-serif;font-size:.86rem;margin:.9rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
+.links a{
+  border:1px solid var(--rule);border-radius:3px;padding:.15rem .6rem;background:var(--tag-bg);
+}
+.links a:hover{border-color:var(--signal);background:var(--paper-2)}
+
+.kicker{
+  font-family:"Bricolage Grotesque",sans-serif;font-size:.78rem;font-weight:600;
+  color:var(--signal);margin:0 0 .35rem;letter-spacing:.01em;
+}
+.kicker.proj{color:var(--sage)}
+.kicker.hack{color:var(--ochre)}
+
+/* ============================================================
+   Year-gutter layout for Research
+   ============================================================ */
+@media (min-width:48rem){
+  .dated{display:grid;grid-template-columns:4.5rem minmax(0,1fr);column-gap:1.75rem}
+}
+.year{
+  font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem;font-weight:600;color:var(--muted);
+  font-variant-numeric:tabular-nums;margin:0 0 .4rem;
+}
+@media (min-width:48rem){.year{margin:.2rem 0 0}}
+
+/* ============================================================
+   Leadership + Awards
+   ============================================================ */
+.cols{display:grid;gap:1.75rem 2.5rem;margin:0;padding:0;list-style:none}
+@media (min-width:48rem){.cols{grid-template-columns:1fr 1fr}}
+.cols h3{margin:0 0 .15rem;font-size:1rem;font-weight:700}
+.cols h4{margin:0 0 .4rem;font-size:.88rem;font-weight:400;color:var(--muted);font-family:"Bricolage Grotesque",sans-serif}
+.cols p{margin:0;font-size:.98rem;color:var(--muted);max-width:46ch}
+
+.group-h{font-size:.95rem;font-weight:700;margin:2.5rem 0 1.25rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.sec-h + .group-h{margin-top:0}
+.awardgroup{margin:0 0 2rem}
+.awardgroup:last-child{margin-bottom:0}
+.awardgroup h3{font-size:.95rem;font-weight:700;margin:0 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);max-width:var(--measure)}
+.awardgroup ul{margin:0;padding-left:1.1rem;max-width:var(--measure)}
+.awardgroup li{margin:0 0 .4rem}
+.awardgroup li span{color:var(--muted);font-size:.95rem}
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.big-link{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.3rem,3vw,1.75rem);font-weight:500;letter-spacing:-0.02em;border-bottom-width:2px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="rail">
+    <h1 class="wordmark">Janet<br>Meng</h1>
+    <p class="role">Computer Science and Statistics, Duke University, class of 2027</p>
+    <nav aria-label="Sections">
+      <ul class="railnav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Work &amp; Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#community">Volunteering &amp; Community</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="railfoot">
+      <a href="mailto:janet.meng@duke.edu">Email</a>
+      <a href="https://www.linkedin.com/in/janet-meng/">LinkedIn</a>
+      <a href="https://github.com/janetmeng">GitHub</a>
+      <a href="Janet_Meng_Resume.pdf">Résumé</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========================= ABOUT ========================= -->
+    <section class="about" id="about">
+      <p class="opening">I'm a senior at Duke studying Computer Science and Statistics, and my work spans agents, systems, machine learning, multimodality, and robotics.</p>
+    </section>
+
+    <!-- ============== WORK & RESEARCH EXPERIENCE ============== -->
+    <section id="experience">
+      <h2 class="sec-h">Work &amp; Research Experience</h2>
+
+      <div class="entry">
+        <h3>Duke University, Senior Honors Thesis</h3>
+        <h4>AI Creativity and Mechanistic Interpretability &middot; 2026&ndash;2027</h4>
+        <p>Studying AI creativity through the lens of mechanistic interpretability. In progress.</p>
+        <p class="stack"><span>Mechanistic Interpretability</span><span>AI Creativity</span></p>
+      </div>
+
+      <div class="entry">
+        <h3>Google</h3>
+        <h4>Software Engineer Intern &middot; Gemini Introspection &middot; Summer 2026</h4>
+        <ul>
+          <li>Engineered an automated flywheel to generate multi-intent synthetic data for training Gemini safety steering vectors, scaling cyber policy with <span class="result">60,000</span> Direct Preference Optimization training examples and removing the need for manual data curation.</li>
+          <li>Defined <span class="result">9</span> novel metrics to iteratively generate, evaluate, balance, and optimize datasets for safety, quality, and diversity.</li>
+          <li>Increased dataset quality by <span class="result">89.7%</span> and Vendi diversity score by <span class="result">16.2%</span> in a single iteration, while reducing the legacy benign refusal rate from <span class="result">2.3%</span> to <span class="result">1.2%</span>.</li>
+        </ul>
+        <p class="stack"><span>Python</span><span>Synthetic Data</span><span>DPO</span><span>Steering Vectors</span><span>Model Safety</span><span>Metric Design</span></p>
+      </div>
+
+      <div class="entry">
+        <h3>Duke University, Independent Study with Dr. Bhuwan Dhingra</h3>
+        <h4>Long-Term Memory for LLM Agents &middot; Dec 2025&ndash;May 2026</h4>
+        <ul>
+          <li>Critiqued RealMem, a long-term memory benchmark for LLM agents, across 800+ QA pairs and exposed an oracle-alignment flaw in its design.</li>
+          <li>Built a custom agent to ablate oracle inputs, showing the QA score penalizes semantically correct paraphrases by up to <span class="result">23%</span>.</li>
+          <li>Identified validity threats across four dimensions: oracle context injection, flawed metric design, inconsistent query formats, and persona drift that limits real-world generalizability.</li>
+        </ul>
+        <p class="stack"><span>LLM Agents</span><span>Memory</span><span>Evaluation</span><span>Benchmark Validity</span></p>
+      </div>
+
+      <div class="entry">
+        <h3>Google</h3>
+        <h4>Software Engineer Intern &middot; Gemini Multimodal Safety &middot; Summer 2025</h4>
+        <ul>
+          <li>Designed and implemented an experimental framework of 40+ experiments to improve safety for Gemini's multimodal model.</li>
+          <li>Engineered prompts using conditional system instructions and prompt rewriting, reducing adversarial outputs by <span class="result">52.0%</span> and refusals by <span class="result">87.0%</span> on hate and violence queries.</li>
+          <li>Built scalable Python pipelines on protocol buffers and SSTables to streamline large-scale experiments with 20K+ prompts.</li>
+          <li>Presented results to DeepMind researchers.</li>
+        </ul>
+        <p class="stack"><span>Python</span><span>Protocol Buffers</span><span>SSTables</span><span>Prompt Engineering</span><span>Multimodal Safety</span><span>Evaluation</span></p>
+      </div>
+
+      <div class="entry">
+        <h3>Google</h3>
+        <h4>STEP Intern &middot; Spanner Developer Tooling &middot; Summer 2024</h4>
+        <ul>
+          <li>Designed, prototyped, and productionized a Java RPC action that uses an LLM to automatically generate insights for troubleshooting slow Spanner reads and transactions.</li>
+          <li>Architected a modular Java backend using Guice dependency injection and asynchronous Promise patterns to automate concurrent Spanner trace retrieval, increasing metadata coverage from <span class="result">32%</span> to <span class="result">96%</span>.</li>
+          <li>Engineered prompts with few-shot examples, chain-of-thought reasoning, and system instructions, reaching full agreement with hand-labeled reasoning in offline evaluation.</li>
+        </ul>
+        <p class="stack"><span>Java</span><span>Guice</span><span>LLM Tooling</span><span>Distributed Databases</span><span>Tracing</span></p>
+      </div>
+
+      <div class="entry">
+        <h3>University of Notre Dame, Wang Lab</h3>
+        <h4>Machine Learning Research Intern (remote) &middot; Summer 2022</h4>
+        <ul>
+          <li>Designed and implemented a machine learning algorithm that automates archery target scoring with <span class="result">92%</span> accuracy, training a fully convolutional network with three upsampling layers to detect targets and using OpenCV's Hough Transform and blob detection to identify scoring rings and compute scores.</li>
+          <li>Ran 24 data mining and sequence analysis experiments in Python, NumPy, and Pandas on Notre Dame's flipped classroom courses to find relationships between student learning sequences and final grades.</li>
+          <li>Used that analysis to spearhead deep learning models for personalized learning pathways.</li>
+        </ul>
+        <p class="stack"><span>Python</span><span>OpenCV</span><span>Computer Vision</span><span>NumPy</span><span>Pandas</span><span>Data Mining</span></p>
+      </div>
+
+      <div class="entry">
+        <h3>Stanford University, Bollyky Lab</h3>
+        <h4>Machine Learning Research Intern &middot; Jun 2021&ndash;Jan 2022</h4>
+        <ul>
+          <li>Fine-tuned deep learning models to automatically identify a key protein in CD8 T cells for mapping the progression of Type 1 Diabetes, reducing false positives by <span class="result">37.2%</span> and false negatives by <span class="result">50.1%</span>.</li>
+          <li>Built a TensorFlow and Keras pipeline evaluating five architectures (VGG19, Xception, InceptionV3, ResNet50, InceptionResNetV2) and three optimizers (Adam, Adagrad, Adadelta) on pseudo-labeled and hand-labeled data.</li>
+          <li>Co-authored the 38-page paper "The Extra-Islet Pancreas Supports Autoimmunity in Human Type 1 Diabetes," published in <em>eLife</em>.</li>
+        </ul>
+        <p class="stack"><span>TensorFlow</span><span>Keras</span><span>Computer Vision</span><span>Computational Immunology</span></p>
+        <p class="links"><a href="https://elifesciences.org/articles/100535">Paper</a></p>
+      </div>
+
+      <div class="entry">
+        <h3>UC Santa Cruz, Teodorescu Lab</h3>
+        <h4>Origami Robotics Research Intern &middot; Summer 2021</h4>
+        <ul>
+          <li>Modeled and simulated a rigid body humanoid prosthetic robot using Autodesk Inventor and dynamic simulation.</li>
+          <li>Ran Python data analysis that improved the range of movement of robot components by <span class="result">38.1%</span>, optimizing the design across nine iterations to reach the final structure.</li>
+          <li>Presented a poster to 500 researchers and interns at the UCSC Science Research Conference.</li>
+        </ul>
+        <p class="stack"><span>Python</span><span>Autodesk Inventor</span><span>Dynamic Simulation</span><span>Robotics</span><span>CAD</span></p>
+      </div>
+
+    </section>
+
+    <!-- ======================== PROJECTS ======================== -->
+    <section id="projects">
+      <h2 class="sec-h">Projects</h2>
+
+      <div class="entry">
+        <p class="kicker">Course Project</p>
+        <h3>Mega-Megatron: Distributed LLM Training Simulator</h3>
+        <h4>Distributed Systems &middot; Mar&ndash;May 2026</h4>
+        <p>Built a distributed matrix parallelism simulator in Go using goroutines to model multi-GPU transformer MLP training across 1, 2, 8, and 16 simulated GPUs. Ran three experiments comparing row-split and column-split tensor parallelism across MLPs from roughly 256 to 2.1M parameters, measuring compute time, communication time, synchronization points, and data transfer. Column-split reduced synchronization barriers from 2 to 1, cut communication volume by <span class="result">4&times;</span>, and lowered total latency by <span class="result">25%</span> at 8 GPUs.</p>
+        <p class="stack"><span>Go</span><span>Goroutines</span><span>Tensor Parallelism</span><span>Distributed Training</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker">Course Project</p>
+        <h3>Accelerating LLM Inference with Improvements to Speculative Decoding</h3>
+        <h4>ECE 661 &middot; Oct&ndash;Dec 2025</h4>
+        <p>Implemented a dynamic speculative decoding system in PyTorch that adapts multi-token drafting by adjusting the speculative lookahead (&gamma;) based on acceptance. Ran 1,080+ experiments across four task types (QA, translation, code generation, creative writing) and five sampling strategies (greedy, multinomial, top-k, nucleus, top-k + nucleus). Achieved <span class="result">1.4&times;&ndash;2.0&times;</span> speedups over autoregressive decoding and identified sampler and task pairings that consistently improved throughput based on token distribution characteristics.</p>
+        <p class="stack"><span>PyTorch</span><span>Speculative Decoding</span><span>Inference Optimization</span><span>Sampling</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker">Course Project</p>
+        <h3>Mini-Amazon</h3>
+        <h4>Team of five &middot; Sep&ndash;Dec 2025</h4>
+        <p>A full-stack e-commerce web application where users browse and search products, fill a cart, make purchases, leave ratings and reviews, and sell their own products. I led Seller Inventory Management and Order Fulfillment: product creation, updates, deletion, and pinning, multiple inventory sorting views, and interactive trend visualizations for top-selling and low-stock items. Also designed a heuristic-based pricing recommendation model for sellers, and built order workflows with seller-specific order partitioning for data privacy.</p>
+        <p class="stack"><span>Python</span><span>Flask</span><span>PostgreSQL</span><span>HTML</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker hack">Hackathon &middot; TreeHacks</p>
+        <h3>Myst</h3>
+        <h4>Stanford &middot; Feb 2025</h4>
+        <p>A Chrome extension that gives real-time insight into online consumption habits by capturing and analyzing screenshots on tab changes and keystrokes. Uses vision-language models and sentiment analysis to classify content across motivation, education, politics, economy, and misinformation, keeping storage low with a rolling classification vector. Users get an interactive, generative "blob" visualization of their browsing trends.</p>
+        <p class="stack"><span>Chrome Extension</span><span>Vision-Language Models</span><span>Sentiment Analysis</span><span>JavaScript</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker hack">Hackathon &middot; HackPrinceton</p>
+        <h3>RecoverFit Pro</h3>
+        <h4>Physical therapy coach &middot; Nov 2024</h4>
+        <p>A real-time recovery monitoring app for athletes that uses Google's MediaPipe pose tracking to give objective feedback on mobility, stability, and strength. It scores physical therapy exercise performance on the spot, helping athletes track progress and reduce injury risk with less need for in-person coaching.</p>
+        <p class="stack"><span>MediaPipe</span><span>OpenCV</span><span>NumPy</span><span>Streamlit</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker hack">Hackathon &middot; HackMIT &middot; First Place</p>
+        <h3>NurtureNest: LLM-Powered Voice Assistant for Infant Care</h3>
+        <h4>First place, LLM-Powered Applications &middot; Sep 2024</h4>
+        <p>A real-time voice assistant web app that gives personalized parenting and childcare advice based on infant cries and behaviors. Whisper handles speech recognition, a fine-tuned Llama 3 8B Instruct generates research-backed advice, and Google Text-to-Speech voices the response. Classifies infant cries at <span class="result">82%</span> accuracy with Hugging Face's wav2vec2 and AutoFeatureExtractor.</p>
+        <p class="stack"><span>Python</span><span>Streamlit</span><span>Whisper</span><span>Llama 3</span><span>wav2vec2</span><span>Hugging Face</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker proj">iOS App &middot; Integrated with Hardware</p>
+        <h3>EasyPeasyParking</h3>
+        <h4>Jan&ndash;May 2022</h4>
+        <p>Designed, developed, and launched a Swift iOS app for school campus use that tracks real-time parking availability on and near campus with Firebase. Worked with a hardware team that built sensors to detect parking spot vacancies, and integrated their data into the app. A color-coded map shows vacancy levels at a glance.</p>
+        <p class="stack"><span>Swift</span><span>iOS</span><span>Firebase</span><span>Sensors</span></p>
+      </div>
+
+      <div class="entry">
+        <p class="kicker proj">iOS App &middot; On the App Store</p>
+        <h3>Search the Sea</h3>
+        <h4>Aug&ndash;Dec 2021</h4>
+        <p>Designed, developed, and published a Swift iOS app that sharpens visual acuity through an interactive card game, adapting the popular card game Spot It for mobile. Used Python to generate the unique card decks and the Model-View-Controller pattern to keep the code maintainable. Reached 1,000 users across four countries with an average five-star rating.</p>
+        <p class="stack"><span>Swift</span><span>iOS</span><span>Python</span><span>MVC</span></p>
+      </div>
+
+    </section>
+
+    <!-- ============ VOLUNTEERING & COMMUNITY ENGAGEMENT ============ -->
+    <section id="community">
+      <h2 class="sec-h">Volunteering &amp; Community Engagement</h2>
+
+      <h3 class="group-h">Volunteering</h3>
+      <ul class="cols">
+        <li>
+          <h3>Founder, national student-run STEM organization</h3>
+          <p>Founded a national organization that encourages female-identifying students to explore scientific concepts through fun, interactive projects. Planned and taught the curriculum, wrote monthly newsletters, delegated work across the leadership team, and ran social media and outreach.</p>
+        </li>
+        <li>
+          <h3>Peninsula Bridge</h3>
+          <h4>Tutor and Teacher's Assistant &middot; 2020&ndash;2023</h4>
+          <p>Tutored underserved students in all subjects, and served as Math Teacher's Assistant and Advisory Co-Lead for the 2020 summer program.</p>
+        </li>
+        <li>
+          <h3>Education for Nepal</h3>
+          <h4>Core Planning Committee &middot; 2020&ndash;2023</h4>
+          <p>Designed math curriculum and built the slides for weekly virtual lessons with middle school students in Nepal.</p>
+        </li>
+        <li>
+          <h3>Curieus</h3>
+          <h4>Biology Teacher &middot; 2020&ndash;2021</h4>
+          <p>Taught biology to 3rd through 5th graders, planning hands-on experiments and writing slides, worksheets, and discussion questions.</p>
+        </li>
+        <li>
+          <h3>Classroom construction in Accra, Ghana</h3>
+          <h4>Volunteer trip, then weekly virtual teaching</h4>
+          <p>Spent a week and a half helping build new classrooms at Mfantisman Preparatory and Middle School. Kept the partnership going afterward by teaching local students weekly virtual coding classes, from Java basics to machine learning and robotics.</p>
+        </li>
+        <li>
+          <h3>Organic coffee farming in Providencia de Dota, Costa Rica</h3>
+          <h4>Volunteer trip &middot; July 2021</h4>
+          <p>Worked on an organic coffee farm for a week and a half and made the case to local farmers for switching from conventional to organic methods.</p>
+        </li>
+      </ul>
+
+      <h3 class="group-h">At Duke</h3>
+      <ul class="cols">
+        <li>
+          <h3>Teaching Assistant</h3>
+          <h4>Duke Computer Science</h4>
+          <p>CS 201 Data Structures and Algorithms, CS 371 Machine Learning, and CS 330 Design and Analysis of Algorithms.</p>
+        </li>
+        <li>
+          <h3>Duke Technology Scholars</h3>
+          <h4>Executive Board</h4>
+          <p>VP of PrepTogether, a recruiting program for members to dive into tracks like AI/ML, SWE, Data Science, and PM.</p>
+        </li>
+        <li>
+          <h3>HackDuke</h3>
+          <h4>Organizer + Tech Team</h4>
+          <p>Duke's hackathon for social good.</p>
+        </li>
+        <li>
+          <h3>Also part of</h3>
+          <p>Duke Applied Machine Learning, Statistical Science Majors Union, Catalyst Technology Society, Society of Women Engineers, Duke Quantitative Finance, Quad Council, and Club Water Polo.</p>
+        </li>
+      </ul>
+
+      <h3 class="group-h">At Castilleja School</h3>
+      <ul class="cols">
+        <li>
+          <h3>Casti Coders</h3>
+          <h4>Founder and President</h4>
+          <p>Started a coding club to explore computer science beyond coursework: virtual reality, game design, machine learning, and computational biology and physics.</p>
+        </li>
+        <li>
+          <h3>FRC Gatorbotics 1700</h3>
+          <h4>Programming Lead</h4>
+          <p>Led programming for the school's FIRST Robotics team, which qualified for the World Championships twice.</p>
+        </li>
+        <li>
+          <h3>Student government</h3>
+          <p>Senior Class President, Junior Class Vice President, and Banquet Co-Chair.</p>
+        </li>
+        <li>
+          <h3>Teaching, mentoring, and athletics</h3>
+          <p>STEMx Club Co-Lead, CS and Chemistry TA, Calculus Peer Tutor, Chinese Affinity Group Co-Lead, Admission Ambassador, Varsity Water Polo and Swim, and student coach for middle school water polo.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========================= AWARDS ========================= -->
+    <section id="awards">
+      <h2 class="sec-h">Awards</h2>
+
+      <div class="awardgroup">
+        <h3>University Honors</h3>
+        <ul>
+          <li>Phi Beta Kappa</li>
+          <li>Dean's List with Distinction, Duke University <span>(Fall 2024, Spring 2025, Fall 2025; top 10% of class)</span></li>
+        </ul>
+      </div>
+
+      <div class="awardgroup">
+        <h3>National &amp; Competitions</h3>
+        <ul>
+          <li>National Merit Scholar</li>
+          <li>NCWIT Aspirations in Computing <span>(National Honorable Mention)</span></li>
+          <li>First Place, HackMIT 2024 <span>(LLM-Powered Applications)</span></li>
+          <li>FIRST Robotics Competition World Championships Qualifier <span>(twice)</span></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ========================= CONTACT ========================= -->
+    <section id="contact">
+      <h2 class="sec-h">Contact</h2>
+      <p style="max-width:var(--measure);margin:0 0 1.25rem">Happy to talk about anything above. Email is the fastest way to reach me.</p>
+      <p style="margin:0 0 .9rem"><a class="big-link" href="mailto:janet.meng@duke.edu">janet.meng@duke.edu</a></p>
+      <p class="links"><a href="https://www.linkedin.com/in/janet-meng/">LinkedIn</a><a href="https://github.com/janetmeng">GitHub</a><a href="Janet_Meng_Resume.pdf">Résumé</a></p>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
