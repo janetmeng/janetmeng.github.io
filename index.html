@@ -25,7 +25,6 @@
   --muted:#5F6368;
   --link:#1772D0;
   --hover:#F09228;
-  --highlight:#FFFFD0;
   --rule:#E6E6E6;
 }
 *{box-sizing:border-box}
@@ -65,8 +64,6 @@ section{padding:18px 0 6px}
 .entry li{margin:0 0 5px}
 .result{font-variant-numeric:tabular-nums}
 
-/* a highlighted entry gets the pale yellow band */
-.entry.highlight{background:var(--highlight);padding:14px 16px;margin:6px -16px;border-radius:2px}
 .kicker{margin:0 0 2px !important;font-weight:700;color:#C62828}
 
 /* dropdown entries */
@@ -260,7 +257,7 @@ footer{padding:28px 0 0;text-align:right;font-size:12.5px;color:var(--muted)}
 
       <div class="entry">
         <h3>Myst</h3>
-        <h4>Chrome Extension &middot; Vision-Language Models &middot; Sentiment Analysis &middot; JavaScript</h4>
+        <h4>Vision-Language Models &middot; Sentiment Analysis &middot; JavaScript</h4>
         <p>A Chrome extension that gives real-time insight into online consumption habits by capturing and analyzing screenshots on tab changes and keystrokes. Uses vision-language models and sentiment analysis to classify content across motivation, education, politics, economy, and misinformation, keeping storage low with a rolling classification vector. Users get an interactive, generative "blob" visualization of their browsing trends.</p>
       </div>
 
@@ -270,7 +267,7 @@ footer{padding:28px 0 0;text-align:right;font-size:12.5px;color:var(--muted)}
         <p>A real-time recovery monitoring app for athletes that uses Google's MediaPipe pose tracking to give objective feedback on mobility, stability, and strength. It scores physical therapy exercise performance on the spot, helping athletes track progress and reduce injury risk with less need for in-person coaching.</p>
       </div>
 
-      <div class="entry highlight">
+      <div class="entry">
         <p class="kicker">First Place, HackMIT 2024</p>
         <h3>NurtureNest: LLM-Powered Voice Assistant for Infant Care</h3>
         <h4>Python &middot; Streamlit &middot; Whisper &middot; Llama 3 &middot; wav2vec2 &middot; Hugging Face</h4>
@@ -283,7 +280,7 @@ footer{padding:28px 0 0;text-align:right;font-size:12.5px;color:var(--muted)}
         <p>Designed, developed, and launched a Swift iOS app for school campus use that tracks real-time parking availability on and near campus with Firebase. Worked with a hardware team that built sensors to detect parking spot vacancies, and integrated their data into the app. A color-coded map shows vacancy levels at a glance.</p>
       </div>
 
-      <div class="entry highlight">
+      <div class="entry">
         <p class="kicker">Published on the App Store</p>
         <h3>Search the Sea</h3>
         <h4>Swift &middot; iOS &middot; Python &middot; MVC</h4>
@@ -413,7 +410,7 @@ footer{padding:28px 0 0;text-align:right;font-size:12.5px;color:var(--muted)}
 
   </main>
 
-  <footer>Page format adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>.</footer>
+  <footer>Design adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>.</footer>
 </div>
 </body>
 </html>
