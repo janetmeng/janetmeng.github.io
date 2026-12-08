@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janet Meng</title>
 <meta name="description" content="Janet Meng. Computer science and statistical science at Duke University. Machine learning, alignment, agent systems, multimodality, and robotics.">
-<meta name="theme-color" content="#FCFBF7">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Janet Meng">
 <meta property="og:description" content="Computer science and statistical science at Duke University. Machine learning, alignment, agent systems, multimodality, and robotics.">
@@ -16,196 +16,108 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D2622'/%3E%3Crect x='5' y='9' width='14' height='4' rx='1' fill='%232F5D8C'/%3E%3Crect x='5' y='15' width='22' height='4' rx='1' fill='%23B07E24'/%3E%3Crect x='5' y='21' width='9' height='4' rx='1' fill='%235C7F63'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   Design tokens. Edit colors here, nowhere else.
-   ============================================================ */
+/* Layout follows the format of Jon Barron's academic site (github.com/jonbarron/jonbarron.github.io). */
 :root{
-  --paper:#FCFBF7;
-  --paper-2:#FFFFFF;
-  --ink:#1D2622;
-  --muted:#66716B;
-  --rule:#E4E1D7;
-  --signal:#2F5D8C;
-  --ochre:#A8761E;
-  --sage:#4F7257;
-  --tag-bg:#FFFFFF;
-  --measure:68ch;
-  --rail:15rem;
-  --gap:clamp(2rem,5vw,4.5rem);
+  --bg:#FFFFFF;
+  --ink:#222222;
+  --muted:#5F6368;
+  --link:#1772D0;
+  --hover:#F09228;
+  --highlight:#FFFFD0;
+  --rule:#E6E6E6;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Newsreader",Georgia,serif;
-  font-size:1.0625rem;
-  line-height:1.68;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
-a:hover{border-bottom-color:var(--signal);color:var(--signal)}
-a:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
-h1,h2,h3,h4,.ui{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-weight:500;letter-spacing:-0.01em}
-em{font-style:italic}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lato",Verdana,Helvetica,sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--link);text-decoration:none}
+a:hover,a:focus{color:var(--hover)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.page{max-width:840px;margin:0 auto;padding:0 20px 40px}
 
-/* ============================================================
-   Shell + sticky rail
-   ============================================================ */
-.shell{max-width:80rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
-@media (min-width:64rem){
-  .shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gap);align-items:start}
+/* ---------- intro: name, bio and links on the left, photo on the right ---------- */
+.intro{display:flex;align-items:center;gap:28px;padding:36px 0 12px}
+.intro-text{flex:1 1 63%;min-width:0}
+.name{font-size:34px;font-weight:400;text-align:center;margin:0 0 14px;line-height:1.2}
+.intro-text p{margin:0 0 12px}
+.portrait{flex:0 0 33%;width:33%;max-width:250px;aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 28%;border-radius:50%;display:block}
+.iconrow{display:flex;justify-content:center;gap:6px;margin:16px 0 0 !important}
+.iconrow a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;color:var(--muted)}
+.iconrow a:hover{color:var(--hover)}
+.iconrow svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.iconrow img{width:23px;height:23px;display:block;opacity:.68}
+.iconrow a:hover img{opacity:1}
+@media (max-width:620px){
+  .intro{flex-direction:column-reverse;gap:18px;padding-top:28px}
+  .portrait{width:52%;flex-basis:auto}
 }
-.rail{padding:2.5rem 0 1rem}
-@media (min-width:64rem){
-  .rail{position:sticky;top:0;height:100vh;padding:3.5rem 0 2rem;display:flex;flex-direction:column}
-}
-.wordmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(2.4rem,5vw,3rem);line-height:1.02;letter-spacing:-0.03em;margin:0}
-.railnav{margin:2rem 0 0;padding:0;list-style:none;display:none}
-@media (min-width:64rem){.railnav{display:block}}
-.railnav a{
-  display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:.9rem;
-  padding:.28rem 0 .28rem .75rem;border:0;border-left:2px solid transparent;color:var(--muted);
-}
-.railnav a:hover{border-left-color:var(--signal);color:var(--ink)}
-.railfoot{margin-top:auto;padding-top:1.5rem;color:var(--muted);display:flex;gap:.35rem;margin-left:-.5rem}
-.railfoot a{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:0;border-radius:6px}
-.railfoot a:hover{color:var(--signal);background:var(--paper-2)}
-.railfoot img{width:1.35rem;height:1.35rem;display:block;opacity:.62}
-.railfoot a:hover img{opacity:1}
-.railfoot svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-main{padding:1rem 0 6rem;min-width:0}
-@media (min-width:64rem){main{padding:3.5rem 0 8rem}}
-section{padding:3.25rem 0;border-top:1px solid var(--rule)}
-section:first-of-type{border-top:0;padding-top:0}
-.sec-h{font-size:1.05rem;margin:0 0 2rem;font-weight:700;letter-spacing:-0.02em}
+/* ---------- sections ---------- */
+section{padding:18px 0 6px}
+.sec-h{font-size:24px;font-weight:400;margin:0 0 6px}
+.entry{padding:14px 0}
+.entry h3{font-size:15px;font-weight:700;margin:0;line-height:1.45}
+.entry h4{font-size:15px;font-weight:400;font-style:italic;margin:0;color:var(--ink)}
+.entry p{margin:8px 0 0}
+.entry ul{margin:8px 0 0;padding-left:20px}
+.entry li{margin:0 0 5px}
+.result{font-variant-numeric:tabular-nums}
 
-/* ============================================================
-   About
-   ============================================================ */
-.about{display:grid;gap:1.75rem;align-items:center}
-@media (min-width:40rem){.about{grid-template-columns:13rem minmax(0,1fr);gap:2.5rem}}
-.about p{max-width:var(--measure);margin:0}
-.about .opening{font-size:1.2rem;line-height:1.6}
-.portrait{display:block;width:100%;max-width:13rem;height:auto;border-radius:6px}
+/* a highlighted entry gets the pale yellow band */
+.entry.highlight{background:var(--highlight);padding:14px 16px;margin:6px -16px;border-radius:2px}
+.kicker{margin:0 0 2px !important;font-weight:700;color:#C62828}
 
-/* ============================================================
-   Shared entry pieces
-   ============================================================ */
-.entry{padding:1.9rem 0;border-top:1px solid var(--rule)}
-.entry:first-child{border-top:0;padding-top:0}
-.entry h3{margin:0 0 .2rem;font-size:1.16rem;line-height:1.35;font-weight:700}
-.entry h4{margin:0 0 .6rem;font-size:.95rem;font-weight:400;color:var(--muted)}
-.entry ul{margin:.6rem 0 0;padding-left:1.1rem;max-width:var(--measure)}
-.entry li{margin:0 0 .35rem}
-.entry p{margin:0 0 .6rem;max-width:var(--measure)}
-details.entry{padding:1.15rem 0}
-details.entry > summary{list-style:none;cursor:pointer;position:relative;padding-right:2.25rem}
+/* dropdown entries */
+details.entry > summary{list-style:none;cursor:pointer;position:relative;padding-right:34px}
 details.entry > summary::-webkit-details-marker{display:none}
-details.entry > summary::after{content:"";position:absolute;right:.4rem;top:.5rem;width:.55rem;height:.55rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
-details.entry[open] > summary::after{transform:rotate(-135deg);top:.8rem}
-details.entry > summary h4{margin-bottom:0}
-details.entry > summary .links{margin-top:.6rem}
-details.entry > summary:hover h3{color:var(--signal)}
-details.entry > summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:2px}
-.entry-body{padding-top:.75rem}
-.entry-body p:last-child{margin-bottom:0}
+details.entry > summary::after{content:"";position:absolute;right:6px;top:8px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+details.entry[open] > summary::after{transform:rotate(-135deg);top:13px}
+details.entry > summary:hover h3{color:var(--hover)}
+details.entry > summary h3{color:var(--link)}
 @media (prefers-reduced-motion:reduce){details.entry > summary::after{transition:none}}
-.result{font-variant-numeric:tabular-nums;font-weight:500}
-.venue{font-style:italic;color:var(--muted);margin:0 0 .7rem;max-width:var(--measure)}
+.entry-body{padding-top:2px}
+.links{display:block;margin:4px 0 0}
+.links a + a::before{content:" / ";color:var(--ink)}
 
-.stack{font-family:"Bricolage Grotesque",sans-serif;font-size:.8rem;color:var(--muted);margin:.85rem 0 0;line-height:1.9}
-.stack span{display:inline-block;padding:.08rem .5rem;border:1px solid var(--rule);border-radius:3px;background:var(--tag-bg);margin:0 .3rem .25rem 0}
+/* community list */
+.cols{list-style:none;margin:0;padding:0}
+.cols li{padding:14px 0}
+.cols h3{font-size:15px;font-weight:700;margin:0}
+.cols h4{font-size:15px;font-weight:400;font-style:italic;margin:0}
+.cols p{margin:6px 0 0}
+.group-h{font-size:17px;font-weight:700;margin:18px 0 0}
 
-.links{font-family:"Bricolage Grotesque",sans-serif;font-size:.86rem;margin:.9rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center}
-.links a{
-  border:1px solid var(--rule);border-radius:3px;padding:.15rem .6rem;background:var(--tag-bg);
-}
-.links a:hover{border-color:var(--signal);background:var(--paper-2)}
+/* awards */
+.awardgroup{padding:10px 0}
+.awardgroup h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.awardgroup ul{margin:0;padding-left:20px}
+.awardgroup li{margin:0 0 4px}
+.awardgroup li span{color:var(--muted)}
 
-.kicker{
-  font-family:"Bricolage Grotesque",sans-serif;font-size:.78rem;font-weight:600;
-  color:var(--signal);margin:0 0 .35rem;letter-spacing:.01em;
-}
-.kicker.proj{color:var(--sage)}
-.kicker.hack{color:var(--ochre)}
-
-/* ============================================================
-   Year-gutter layout for Research
-   ============================================================ */
-@media (min-width:48rem){
-  .dated{display:grid;grid-template-columns:4.5rem minmax(0,1fr);column-gap:1.75rem}
-}
-.year{
-  font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem;font-weight:600;color:var(--muted);
-  font-variant-numeric:tabular-nums;margin:0 0 .4rem;
-}
-@media (min-width:48rem){.year{margin:.2rem 0 0}}
-
-/* ============================================================
-   Leadership + Awards
-   ============================================================ */
-.cols{display:grid;gap:1.75rem 2.5rem;margin:0;padding:0;list-style:none}
-@media (min-width:48rem){.cols{grid-template-columns:1fr 1fr}}
-.cols h3{margin:0 0 .15rem;font-size:1rem;font-weight:700}
-.cols h4{margin:0 0 .4rem;font-size:.88rem;font-weight:400;color:var(--muted);font-family:"Bricolage Grotesque",sans-serif}
-.cols p{margin:0;font-size:.98rem;color:var(--muted);max-width:46ch}
-
-.cols.list{display:block}
-.cols.list li{padding:1.1rem 0;border-top:1px solid var(--rule)}
-.cols.list li:first-child{border-top:0;padding-top:0}
-.cols.list li:last-child{padding-bottom:0}
-.cols.list p{max-width:var(--measure)}
-.group-h{font-size:.95rem;font-weight:700;margin:2.5rem 0 1.25rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
-.sec-h + .group-h{margin-top:0}
-.awardgroup{margin:0 0 2rem}
-.awardgroup:last-child{margin-bottom:0}
-.awardgroup h3{font-size:.95rem;font-weight:700;margin:0 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule);max-width:var(--measure)}
-.awardgroup ul{margin:0;padding-left:1.1rem;max-width:var(--measure)}
-.awardgroup li{margin:0 0 .4rem}
-.awardgroup li span{color:var(--muted);font-size:.95rem}
-
-/* ============================================================
-   Contact
-   ============================================================ */
-.contact-line{font-size:1.2rem;margin:0 0 1rem;max-width:var(--measure)}
+.contact-line{margin:8px 0 6px}
+footer{padding:28px 0 0;text-align:right;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="page">
 
-  <header class="rail">
-    <h1 class="wordmark">Janet<br>Meng</h1>
-    <nav aria-label="Sections">
-      <ul class="railnav">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Work &amp; Research</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#community">Community Involvements</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="railfoot">
-      <a href="mailto:janet.meng@duke.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
-      <a href="https://www.linkedin.com/in/janet-meng/" aria-label="LinkedIn" title="LinkedIn"><img src="linkedin.png" alt="" width="22" height="22"></a>
-      <a href="https://github.com/janetmeng" aria-label="GitHub" title="GitHub"><img src="github.png" alt="" width="22" height="22"></a>
-      <a href="Janet_Meng_Resume.pdf" aria-label="Résumé" title="Résumé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></a>
+  <header class="intro" id="about">
+    <div class="intro-text">
+      <h1 class="name">Janet Meng</h1>
+      <p>I am a computer science (B.S.) and statistical science (B.S.) undergraduate student at Duke University. My work spans industry and research experience in machine learning, alignment, agent systems, multimodality, and robotics.</p>
+      <p class="iconrow">
+        <a href="mailto:janet.meng@duke.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
+        <a href="https://www.linkedin.com/in/janet-meng/" aria-label="LinkedIn" title="LinkedIn"><img src="linkedin.png" alt="" width="22" height="22"></a>
+        <a href="https://github.com/janetmeng" aria-label="GitHub" title="GitHub"><img src="github.png" alt="" width="22" height="22"></a>
+        <a href="Janet_Meng_Resume.pdf" aria-label="Résumé" title="Résumé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></a>
+        </p>
     </div>
+    <img class="portrait" src="janet.jpg" alt="Janet Meng" width="880" height="1100">
   </header>
 
   <main>
-
-    <!-- ========================= ABOUT ========================= -->
-    <section class="about" id="about">
-      <img class="portrait" src="janet.jpg" alt="Janet Meng" width="880" height="1100">
-      <p class="opening">I am a computer science (B.S.) and statistical science (B.S.) undergraduate student at Duke University. My work spans industry and research experience in machine learning, alignment, agent systems, multimodality, and robotics.</p>
-    </section>
 
     <!-- ============== WORK & RESEARCH EXPERIENCE ============== -->
     <section id="experience">
@@ -358,8 +270,8 @@ details.entry > summary:focus-visible{outline:2px solid var(--signal);outline-of
         <p>A real-time recovery monitoring app for athletes that uses Google's MediaPipe pose tracking to give objective feedback on mobility, stability, and strength. It scores physical therapy exercise performance on the spot, helping athletes track progress and reduce injury risk with less need for in-person coaching.</p>
       </div>
 
-      <div class="entry">
-        <p class="kicker hack">First Place, HackMIT 2024</p>
+      <div class="entry highlight">
+        <p class="kicker">First Place, HackMIT 2024</p>
         <h3>NurtureNest: LLM-Powered Voice Assistant for Infant Care</h3>
         <h4>Python &middot; Streamlit &middot; Whisper &middot; Llama 3 &middot; wav2vec2 &middot; Hugging Face</h4>
         <p>A real-time voice assistant web app that gives personalized parenting and childcare advice based on infant cries and behaviors. Whisper handles speech recognition, a fine-tuned Llama 3 8B Instruct generates research-backed advice, and Google Text-to-Speech voices the response. Classifies infant cries at <span class="result">82%</span> accuracy with Hugging Face's wav2vec2 and AutoFeatureExtractor.</p>
@@ -371,8 +283,8 @@ details.entry > summary:focus-visible{outline:2px solid var(--signal);outline-of
         <p>Designed, developed, and launched a Swift iOS app for school campus use that tracks real-time parking availability on and near campus with Firebase. Worked with a hardware team that built sensors to detect parking spot vacancies, and integrated their data into the app. A color-coded map shows vacancy levels at a glance.</p>
       </div>
 
-      <div class="entry">
-        <p class="kicker proj">Published on the App Store</p>
+      <div class="entry highlight">
+        <p class="kicker">Published on the App Store</p>
         <h3>Search the Sea</h3>
         <h4>Swift &middot; iOS &middot; Python &middot; MVC</h4>
         <p>Designed, developed, and published a Swift iOS app that sharpens visual acuity through an interactive card game, adapting the popular card game Spot It for mobile. Used Python to generate the unique card decks and the Model-View-Controller pattern to keep the code maintainable. Reached 1,000 users across four countries with an average five-star rating.</p>
@@ -500,6 +412,8 @@ details.entry > summary:focus-visible{outline:2px solid var(--signal);outline-of
     </section>
 
   </main>
+
+  <footer>Page format adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>.</footer>
 </div>
 </body>
 </html>
