@@ -329,58 +329,52 @@ details.entry > summary:focus-visible{outline:2px solid var(--signal);outline-of
       <h2 class="sec-h">Projects</h2>
 
       <div class="entry">
-        <p class="kicker">Course Project</p>
         <h3>Mega-Megatron: Distributed LLM Training Simulator</h3>
-        <h4>Distributed Systems &middot; Mar&ndash;May 2026</h4>
+        <h4>Go &middot; Goroutines &middot; Tensor Parallelism &middot; Distributed Training</h4>
         <p>Built a distributed matrix parallelism simulator in Go using goroutines to model multi-GPU transformer MLP training across 1, 2, 8, and 16 simulated GPUs. Ran three experiments comparing row-split and column-split tensor parallelism across MLPs from roughly 256 to 2.1M parameters, measuring compute time, communication time, synchronization points, and data transfer. Column-split reduced synchronization barriers from 2 to 1, cut communication volume by <span class="result">4&times;</span>, and lowered total latency by <span class="result">25%</span> at 8 GPUs.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker">Course Project</p>
         <h3>Accelerating LLM Inference with Improvements to Speculative Decoding</h3>
-        <h4>ECE 661 &middot; Oct&ndash;Dec 2025</h4>
+        <h4>PyTorch &middot; Speculative Decoding &middot; Inference Optimization &middot; Sampling</h4>
         <p>Implemented a dynamic speculative decoding system in PyTorch that adapts multi-token drafting by adjusting the speculative lookahead (&gamma;) based on acceptance. Ran 1,080+ experiments across four task types (QA, translation, code generation, creative writing) and five sampling strategies (greedy, multinomial, top-k, nucleus, top-k + nucleus). Achieved <span class="result">1.4&times;&ndash;2.0&times;</span> speedups over autoregressive decoding and identified sampler and task pairings that consistently improved throughput based on token distribution characteristics.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker">Course Project</p>
         <h3>Mini-Amazon</h3>
-        <h4>Team of five &middot; Sep&ndash;Dec 2025</h4>
+        <h4>Python &middot; Flask &middot; PostgreSQL &middot; HTML</h4>
         <p>A full-stack e-commerce web application where users browse and search products, fill a cart, make purchases, leave ratings and reviews, and sell their own products. I led Seller Inventory Management and Order Fulfillment: product creation, updates, deletion, and pinning, multiple inventory sorting views, and interactive trend visualizations for top-selling and low-stock items. Also designed a heuristic-based pricing recommendation model for sellers, and built order workflows with seller-specific order partitioning for data privacy.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker hack">Hackathon &middot; TreeHacks</p>
         <h3>Myst</h3>
-        <h4>Stanford &middot; Feb 2025</h4>
+        <h4>Chrome Extension &middot; Vision-Language Models &middot; Sentiment Analysis &middot; JavaScript</h4>
         <p>A Chrome extension that gives real-time insight into online consumption habits by capturing and analyzing screenshots on tab changes and keystrokes. Uses vision-language models and sentiment analysis to classify content across motivation, education, politics, economy, and misinformation, keeping storage low with a rolling classification vector. Users get an interactive, generative "blob" visualization of their browsing trends.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker hack">Hackathon &middot; HackPrinceton</p>
         <h3>RecoverFit Pro</h3>
-        <h4>Physical therapy coach &middot; Nov 2024</h4>
+        <h4>MediaPipe &middot; OpenCV &middot; NumPy &middot; Streamlit</h4>
         <p>A real-time recovery monitoring app for athletes that uses Google's MediaPipe pose tracking to give objective feedback on mobility, stability, and strength. It scores physical therapy exercise performance on the spot, helping athletes track progress and reduce injury risk with less need for in-person coaching.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker hack">Hackathon &middot; HackMIT &middot; First Place</p>
+        <p class="kicker hack">First Place, HackMIT 2024</p>
         <h3>NurtureNest: LLM-Powered Voice Assistant for Infant Care</h3>
-        <h4>First place, LLM-Powered Applications &middot; Sep 2024</h4>
+        <h4>Python &middot; Streamlit &middot; Whisper &middot; Llama 3 &middot; wav2vec2 &middot; Hugging Face</h4>
         <p>A real-time voice assistant web app that gives personalized parenting and childcare advice based on infant cries and behaviors. Whisper handles speech recognition, a fine-tuned Llama 3 8B Instruct generates research-backed advice, and Google Text-to-Speech voices the response. Classifies infant cries at <span class="result">82%</span> accuracy with Hugging Face's wav2vec2 and AutoFeatureExtractor.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker proj">iOS App &middot; Integrated with Hardware</p>
         <h3>EasyPeasyParking</h3>
-        <h4>Jan&ndash;May 2022</h4>
+        <h4>Swift &middot; iOS &middot; Firebase &middot; Sensors</h4>
         <p>Designed, developed, and launched a Swift iOS app for school campus use that tracks real-time parking availability on and near campus with Firebase. Worked with a hardware team that built sensors to detect parking spot vacancies, and integrated their data into the app. A color-coded map shows vacancy levels at a glance.</p>
       </div>
 
       <div class="entry">
-        <p class="kicker proj">iOS App &middot; On the App Store</p>
+        <p class="kicker proj">Published on the App Store</p>
         <h3>Search the Sea</h3>
-        <h4>Aug&ndash;Dec 2021</h4>
+        <h4>Swift &middot; iOS &middot; Python &middot; MVC</h4>
         <p>Designed, developed, and published a Swift iOS app that sharpens visual acuity through an interactive card game, adapting the popular card game Spot It for mobile. Used Python to generate the unique card decks and the Model-View-Controller pattern to keep the code maintainable. Reached 1,000 users across four countries with an average five-star rating.</p>
       </div>
 
