@@ -7,27 +7,31 @@ One static HTML file, no build step, no dependencies.
 | File | What it is |
 |---|---|
 | `index.html` | The entire site. Styles are inline in a `<style>` block. |
+| `janet.jpg` | The portrait in the About section. |
+| `linkedin.png`, `github.png` | The two logo icons in the header. |
 | `Janet_Meng_Resume.pdf` | Linked from the sidebar and the contact section. |
 | `.nojekyll` | Stops GitHub Pages from running Jekyll over the folder. |
 | `CNAME` | Created automatically by GitHub when you set a custom domain. Don't delete it. |
 
-## Fix before deploying
+## If you get a custom domain
 
-Search `index.html` for each of these:
-
-- **`janetmeng`**: your GitHub username (2 occurrences: the sidebar and the contact row)
-- **`janetmeng.github.io`**: your domain, in `og:url` and `canonical` (2 occurrences)
+Replace `janetmeng.github.io` in `index.html` with the new domain (3 occurrences near the
+top: `og:url`, `og:image`, and `canonical`).
 
 ## Structure
 
 ```
-About                                 one sentence
-Work & Research Experience            thesis, Google x3, independent study, Notre Dame, Stanford, UCSC
-Projects                              course projects, hackathons, iOS apps
-Volunteering & Community Engagement   volunteering, Duke, Castilleja
+About                        portrait and two sentences
+Work & Research Experience   click an entry to open its details
+Projects                     course projects, hackathons, iOS apps
+Community Involvements       Duke activities
 Awards
 Contact
 ```
+
+The volunteering and Castilleja entries are still in `index.html` but hidden. Each sits
+inside a `<div hidden>` in the Community Involvements section; delete the word `hidden`
+to show one again.
 
 ## Editing
 
